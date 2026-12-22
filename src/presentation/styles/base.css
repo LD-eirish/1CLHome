@@ -84,3 +84,56 @@ a:hover{
 
 .res-nav-top::-webkit-scrollbar{height:8px;}
 .res-nav-top::-webkit-scrollbar-thumb{border-radius:6px;}
+
+.closure-intro{
+  min-height:100vh;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  padding:2rem;
+  background:#101210;
+}
+
+.closure-intro-content{width:min(100%, 420px);}
+.closure-intro-label{
+  color:#c27d70;
+  font-size:0.75rem;
+  font-weight:600;
+  text-transform:uppercase;
+}
+.closure-intro h1{font-size:2.5rem;}
+.closure-intro-code{
+  margin:1rem 0 2rem;
+  color:#a5aaa3;
+  font-family:monospace;
+  font-size:0.8rem;
+  overflow-wrap:anywhere;
+}
+.closure-progress{height:3px; background:#3a3e39; overflow:hidden;}
+.closure-progress-fill{
+  width:100%;
+  height:100%;
+  background:#c27d70;
+  transform:scaleX(0);
+  transform-origin:left;
+  animation:closure-loading 10s linear forwards;
+}
+@keyframes closure-loading{to{transform:scaleX(1);}}
+.closure-intro-exit{
+  position:fixed;
+  inset:0;
+  z-index:1;
+  animation:closure-exit 900ms ease-in forwards;
+}
+.closure-reveal{animation:closure-reveal 900ms ease-out both;}
+@keyframes closure-exit{to{opacity:0; filter:blur(8px);}}
+@keyframes closure-reveal{from{opacity:0;} to{opacity:1;}}
+@media (prefers-reduced-motion: reduce){
+  .closure-progress-fill{animation:none; transform:scaleX(1);}
+  .closure-intro-exit{animation:none; opacity:0;}
+  .closure-reveal{animation:none;}
+}
+
+@media (max-width: 600px){
+  .closure-background{object-position:70% center;}
+}
